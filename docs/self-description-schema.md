@@ -1,107 +1,92 @@
+# Self-description schema
+
+The schema named `"schemas"` that `RelationalSchemaSchema` exposes: 13 tables and 17 foreign keys. Every column is `NOT NULL`. Column types are the Pure column types `uuid`, `string` and `bool`. Entity tables carry a unique index on `uuid` (`UK`); the join tables have no index.
+
 ```mermaid
 erDiagram
 
-    adapters {
-        string hash PK
+    column_types {
+        uuid uuid UK
         string name
     }
 
-    adapters_to_schemas {
-        string hash PK
-        string guid
-        byte[] schema_hash FK
-        byte[] adapter_hash FK
-    }
-
-    schemas {
-        string hash PK
+    columns {
+        uuid uuid UK
         string name
+        uuid column_type_uuid FK
     }
 
-    schemas_to_tables {
-        string hash PK
-        string guid
-        byte[] schema_hash FK
-        byte[] table_hash FK
+    indexes {
+        uuid uuid UK
+        bool is_unique
     }
 
     tables {
-        string hash PK
+        uuid uuid UK
+        string name
+    }
+
+    foreign_keys {
+        uuid uuid UK
+        uuid referencing_table_uuid FK
+        uuid referenced_table_uuid FK
+    }
+
+    schemas {
+        uuid uuid UK
         string name
     }
 
     tables_to_columns {
-        string hash PK
-        string guid
-        byte[] column_hash FK
-        byte[] schema_hash FK
-    }
-
-    columns {
-        string hash PK
-        string name
-        byte[] column_type_hash FK
-    }
-
-    column_types {
-        string hash PK
-        string name
-        string type
+        uuid column_uuid FK
+        uuid table_uuid FK
     }
 
     tables_to_indexes {
-        string hash PK
-        string guid
-        byte[] index_hash FK
-        byte[] table_hash FK
+        uuid index_uuid FK
+        uuid table_uuid FK
     }
 
-    indexes {
-        string hash PK
-        bool is_unique
-    }
-
-    foreign_keys {
-        string hash PK
-        byte[] referencing_table_hash FK
-        byte[] referenced_table_hash FK
-    }
-
-    foreign_keys_to_referenced_columns {
-        string hash PK
-        string guid
-        byte[] column_hash FK
-        byte[] foreign_key_hash FK
+    indexes_to_columns {
+        uuid index_uuid FK
+        uuid column_uuid FK
     }
 
     foreign_keys_to_referencing_columns {
-        string hash PK
-        string guid
-        byte[] column_hash FK
-        byte[] foreign_key_hash FK
+        uuid column_uuid FK
+        uuid foreign_key_uuid FK
     }
 
-    adapters_to_schemas }o--|| adapters : "adapter_hash → hash"
-    adapters_to_schemas }o--|| schemas : "schema_hash → hash"
+    foreign_keys_to_referenced_columns {
+        uuid column_uuid FK
+        uuid foreign_key_uuid FK
+    }
 
-    schemas_to_tables }o--|| schemas : "schema_hash → hash"
-    schemas_to_tables }o--|| tables : "table_hash → hash"
+    schemas_to_tables {
+        uuid schema_uuid FK
+        uuid table_uuid FK
+    }
 
-    tables_to_columns }o--|| columns : "column_hash → hash"
-    tables_to_columns }o--|| schemas : "schema_hash → hash"
+    schemas_to_foreign_keys {
+        uuid schema_uuid FK
+        uuid foreign_key_uuid FK
+    }
 
-    tables_to_indexes }o--|| indexes : "index_hash → hash"
-    tables_to_indexes }o--|| tables : "table_hash → hash"
-
-    columns }o--|| column_types : "column_type_hash → hash"
-
-    foreign_keys }o--|| tables : "referencing_table_hash → hash"
-    foreign_keys }o--|| tables : "referenced_table_hash → hash"
-
-    foreign_keys_to_referenced_columns }o--|| columns : "column_hash → hash"
-    foreign_keys_to_referenced_columns }o--|| foreign_keys : "foreign_key_hash → hash"
-
-    foreign_keys_to_referencing_columns }o--|| columns : "column_hash → hash"
-    foreign_keys_to_referencing_columns }o--|| foreign_keys : "foreign_key_hash → hash"
-
+    columns }o--|| column_types : "column_type_uuid → uuid"
+    tables_to_columns }o--|| tables : "table_uuid → uuid"
+    tables_to_columns }o--|| columns : "column_uuid → uuid"
+    tables_to_indexes }o--|| indexes : "index_uuid → uuid"
+    tables_to_indexes }o--|| tables : "table_uuid → uuid"
+    indexes_to_columns }o--|| columns : "column_uuid → uuid"
+    indexes_to_columns }o--|| indexes : "index_uuid → uuid"
+    foreign_keys }o--|| tables : "referencing_table_uuid → uuid"
+    foreign_keys }o--|| tables : "referenced_table_uuid → uuid"
+    foreign_keys_to_referencing_columns }o--|| columns : "column_uuid → uuid"
+    foreign_keys_to_referenced_columns }o--|| columns : "column_uuid → uuid"
+    foreign_keys_to_referencing_columns }o--|| foreign_keys : "foreign_key_uuid → uuid"
+    foreign_keys_to_referenced_columns }o--|| foreign_keys : "foreign_key_uuid → uuid"
+    schemas_to_tables }o--|| tables : "table_uuid → uuid"
+    schemas_to_tables }o--|| schemas : "schema_uuid → uuid"
+    schemas_to_foreign_keys }o--|| foreign_keys : "foreign_key_uuid → uuid"
+    schemas_to_foreign_keys }o--|| schemas : "schema_uuid → uuid"
 ```
