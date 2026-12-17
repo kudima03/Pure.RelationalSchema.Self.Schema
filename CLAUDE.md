@@ -29,10 +29,10 @@ This is a **single-type NuGet library** — one public class, no service abstrac
 **The schema named `"schemas"` describes these entities:**
 
 - `column_types` — registry of column types (uuid, name)
-- `columns` — columns with a type reference (uuid, name, reference_to_column_type)
+- `columns` — columns with a type reference (uuid, name, column_type_uuid)
 - `indexes` — indexes with uniqueness flag (uuid, is_unique)
 - `tables` — tables (uuid, name)
-- `foreign_keys` — foreign key declarations with referencing/referenced table references
+- `foreign_keys` — foreign key declarations with referencing/referenced table references (uuid, referencing_table_uuid, referenced_table_uuid)
 - `schemas` — schema registry (uuid, name)
 
 **Join tables** link entities in many-to-many relationships: `tables_to_columns`, `tables_to_indexes`, `indexes_to_columns`, `foreign_keys_to_referencing_columns`, `foreign_keys_to_referenced_columns`, `schemas_to_tables`, `schemas_to_foreign_keys`.
