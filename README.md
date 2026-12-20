@@ -33,42 +33,42 @@ public sealed record RelationalSchemaSchema : ISchema
 | Class | SQL name | Columns |
 |---|---|---|
 | `ColumnTypesTable` | `column_types` | `uuid`, `name` |
-| `ColumnsTable` | `columns` | `uuid`, `name`, `reference_to_column_type` |
+| `ColumnsTable` | `columns` | `uuid`, `name`, `column_type_uuid` |
 | `IndexesTable` | `indexes` | `uuid`, `is_unique` |
 | `TablesTable` | `tables` | `uuid`, `name` |
-| `ForeignKeysTable` | `foreign_keys` | `uuid`, `referencing_table`, `referenced_table` |
+| `ForeignKeysTable` | `foreign_keys` | `uuid`, `referencing_table_uuid`, `referenced_table_uuid` |
 | `SchemasTable` | `schemas` | `uuid`, `name` |
-| `TablesToColumnsTable` | `tables_to_columns` | `reference_to_table`, `reference_to_column` |
-| `TablesToIndexesTable` | `tables_to_indexes` | `reference_to_table`, `reference_to_index` |
-| `IndexesToColumnsTable` | `indexes_to_columns` | `reference_to_index`, `reference_to_column` |
-| `ForeignKeysToReferencingColumnsTable` | `foreign_keys_to_referencing_columns` | `reference_to_foreign_key`, `reference_to_column` |
-| `ForeignKeysToReferencedColumnsTable` | `foreign_keys_to_referenced_columns` | `reference_to_foreign_key`, `reference_to_column` |
-| `SchemasToTablesTable` | `schemas_to_tables` | `reference_to_schema`, `reference_to_table` |
-| `SchemasToForeignKeysTable` | `schemas_to_foreign_keys` | `reference_to_schema`, `reference_to_foreign_key` |
+| `TablesToColumnsTable` | `tables_to_columns` | `column_uuid`, `table_uuid` |
+| `TablesToIndexesTable` | `tables_to_indexes` | `index_uuid`, `table_uuid` |
+| `IndexesToColumnsTable` | `indexes_to_columns` | `index_uuid`, `column_uuid` |
+| `ForeignKeysToReferencingColumnsTable` | `foreign_keys_to_referencing_columns` | `column_uuid`, `foreign_key_uuid` |
+| `ForeignKeysToReferencedColumnsTable` | `foreign_keys_to_referenced_columns` | `column_uuid`, `foreign_key_uuid` |
+| `SchemasToTablesTable` | `schemas_to_tables` | `schema_uuid`, `table_uuid` |
+| `SchemasToForeignKeysTable` | `schemas_to_foreign_keys` | `schema_uuid`, `foreign_key_uuid` |
 
-All entity tables (`column_types`, `columns`, `indexes`, `tables`, `foreign_keys`, `schemas`) carry a `uuid` unique index.
+All entity tables (`column_types`, `columns`, `indexes`, `tables`, `foreign_keys`, `schemas`) carry a `uuid` unique index. The join tables have no index.
 
 ### Foreign Keys
 
 | Class | Referencing table → column | Referenced table → column |
 |---|---|---|
-| `ColumnsColumnTypesForeignKey` | `columns.reference_to_column_type` | `column_types.uuid` |
-| `TablesToColumnsTableForeignKey` | `tables_to_columns.reference_to_table` | `tables.uuid` |
-| `TablesToColumnsColumnForeignKey` | `tables_to_columns.reference_to_column` | `columns.uuid` |
-| `TablesToIndexesTableForeignKey` | `tables_to_indexes.reference_to_table` | `tables.uuid` |
-| `TablesToIndexesIndexesForeignKey` | `tables_to_indexes.reference_to_index` | `indexes.uuid` |
-| `IndexesToColumnsIndexForeignKey` | `indexes_to_columns.reference_to_index` | `indexes.uuid` |
-| `IndexesToColumnsColumnForeignKey` | `indexes_to_columns.reference_to_column` | `columns.uuid` |
-| `ForeignKeysReferencingTableForeignKey` | `foreign_keys.referencing_table` | `tables.uuid` |
-| `ForeignKeysReferencedTableForeignKey` | `foreign_keys.referenced_table` | `tables.uuid` |
-| `ForeignKeysToReferencingColumnsTableForeignKeyForeignKey` | `foreign_keys_to_referencing_columns.reference_to_foreign_key` | `foreign_keys.uuid` |
-| `ForeignKeysToReferencingColumnsTableColumnForeignKey` | `foreign_keys_to_referencing_columns.reference_to_column` | `columns.uuid` |
-| `ForeignKeysToReferencedColumnsTableForeignKeyForeignKey` | `foreign_keys_to_referenced_columns.reference_to_foreign_key` | `foreign_keys.uuid` |
-| `ForeignKeysToReferencedColumnsTableColumnForeignKey` | `foreign_keys_to_referenced_columns.reference_to_column` | `columns.uuid` |
-| `SchemasToTablesSchemaForeignKey` | `schemas_to_tables.reference_to_schema` | `schemas.uuid` |
-| `SchemasToTablesTableForeignKey` | `schemas_to_tables.reference_to_table` | `tables.uuid` |
-| `SchemasToForeignKeysSchemaForeignKey` | `schemas_to_foreign_keys.reference_to_schema` | `schemas.uuid` |
-| `SchemasToForeignKeysForeignKeyForeignKey` | `schemas_to_foreign_keys.reference_to_foreign_key` | `foreign_keys.uuid` |
+| `ColumnsColumnTypesForeignKey` | `columns.column_type_uuid` | `column_types.uuid` |
+| `TablesToColumnsTableForeignKey` | `tables_to_columns.table_uuid` | `tables.uuid` |
+| `TablesToColumnsColumnForeignKey` | `tables_to_columns.column_uuid` | `columns.uuid` |
+| `TablesToIndexesTableForeignKey` | `tables_to_indexes.table_uuid` | `tables.uuid` |
+| `TablesToIndexesIndexesForeignKey` | `tables_to_indexes.index_uuid` | `indexes.uuid` |
+| `IndexesToColumnsIndexForeignKey` | `indexes_to_columns.index_uuid` | `indexes.uuid` |
+| `IndexesToColumnsColumnForeignKey` | `indexes_to_columns.column_uuid` | `columns.uuid` |
+| `ForeignKeysReferencingTableForeignKey` | `foreign_keys.referencing_table_uuid` | `tables.uuid` |
+| `ForeignKeysReferencedTableForeignKey` | `foreign_keys.referenced_table_uuid` | `tables.uuid` |
+| `ForeignKeysToReferencingColumnsTableForeignKeyForeignKey` | `foreign_keys_to_referencing_columns.foreign_key_uuid` | `foreign_keys.uuid` |
+| `ForeignKeysToReferencingColumnsTableColumnForeignKey` | `foreign_keys_to_referencing_columns.column_uuid` | `columns.uuid` |
+| `ForeignKeysToReferencedColumnsTableForeignKeyForeignKey` | `foreign_keys_to_referenced_columns.foreign_key_uuid` | `foreign_keys.uuid` |
+| `ForeignKeysToReferencedColumnsTableColumnForeignKey` | `foreign_keys_to_referenced_columns.column_uuid` | `columns.uuid` |
+| `SchemasToTablesSchemaForeignKey` | `schemas_to_tables.schema_uuid` | `schemas.uuid` |
+| `SchemasToTablesTableForeignKey` | `schemas_to_tables.table_uuid` | `tables.uuid` |
+| `SchemasToForeignKeysSchemaForeignKey` | `schemas_to_foreign_keys.schema_uuid` | `schemas.uuid` |
+| `SchemasToForeignKeysForeignKeyForeignKey` | `schemas_to_foreign_keys.foreign_key_uuid` | `foreign_keys.uuid` |
 
 ## Dependencies
 
