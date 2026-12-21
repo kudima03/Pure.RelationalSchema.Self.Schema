@@ -6,6 +6,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** Updated the `Pure.RelationalSchema` dependency from 2.2.0 to
+  3.0.0, which brings `Pure.Primitives` 4.1.0. Its types now throw
+  `NotSupportedException` from `Equals`.
+
 ## [0.1.0-preview.6.2.0] — 2026-11-11
 
 ### Added

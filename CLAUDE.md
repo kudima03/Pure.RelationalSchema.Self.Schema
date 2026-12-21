@@ -39,7 +39,7 @@ This is a **single-type NuGet library** — one public class, no service abstrac
 
 **Physical layout:** sub-namespaces `Tables`, `Columns`, `Indexes`, `ForeignKeys` hold one sealed record each. None of these types are part of the public API surface beyond what `ISchema` exposes — they are implementation detail.
 
-**Dependency on `Pure.RelationalSchema` v2.2.0:** provides concrete `IColumnType` implementations (`StringColumnType`, `UuidColumnType`, `BoolColumnType`, etc.) used by column records, as well as the `ITable`, `IColumn`, `IIndex`, `IForeignKey` interfaces (transitively via `Pure.RelationalSchema.Abstractions`).
+**Dependency on `Pure.RelationalSchema` v3.0.0:** provides concrete `IColumnType` implementations (`StringColumnType`, `UuidColumnType`, `BoolColumnType`, etc.) used by column records, as well as the `ITable`, `IColumn`, `IIndex`, `IForeignKey` interfaces (transitively via `Pure.RelationalSchema.Abstractions`).
 
 **Tests:** xUnit project targeting net11.0. Verifies table and foreign key membership by hash equality (`TableHash`, `ForeignKeyHash` from `Pure.RelationalSchema.HashCodes`). Includes one integration test (`Migrate`) that applies the schema against a real PostgreSQL container via `PostgreSqlCreatedSchema`.
 
