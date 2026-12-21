@@ -24,7 +24,7 @@ Tests require Docker — the test project uses Testcontainers to spin up a real 
 
 This is a **single-type NuGet library** — one public class, no service abstractions, no DI.
 
-**Entry point:** `RelationalSchemaSchema` (sealed record implementing `ISchema`) — exposes 13 tables and 17 foreign keys that model the relational schema metadata storage layer itself (a self-description schema).
+**Entry point:** `RelationalSchemaSchema` (sealed record implementing `ISchema`) — exposes 12 tables and 16 foreign keys that model the relational schema metadata storage layer itself (a self-description schema).
 
 **The schema named `"schemas"` describes these entities:**
 
@@ -35,7 +35,9 @@ This is a **single-type NuGet library** — one public class, no service abstrac
 - `foreign_keys` — foreign key declarations with referencing/referenced table references (uuid, referencing_table_uuid, referenced_table_uuid)
 - `schemas` — schema registry (uuid, name)
 
-**Join tables** link entities in many-to-many relationships: `tables_to_columns`, `tables_to_indexes`, `indexes_to_columns`, `foreign_keys_to_referencing_columns`, `foreign_keys_to_referenced_columns`, `schemas_to_tables`, `schemas_to_foreign_keys`.
+**Join tables** link entities in many-to-many relationships: `tables_to_columns`, `tables_to_indexes`, `indexes_to_columns`, `foreign_keys_to_columns`, `schemas_to_tables`, `schemas_to_foreign_keys`.
+
+**Stored column order:** `tables_to_columns` and `indexes_to_columns` carry an `int` `position`; `foreign_keys_to_columns` stores one row per column pair (`foreign_key_uuid`, `position`, `referencing_column_uuid`, `referenced_column_uuid`). Each has a unique index on (owner uuid, `position`). Order and FK pairing never depend on row order.
 
 **Physical layout:** sub-namespaces `Tables`, `Columns`, `Indexes`, `ForeignKeys` hold one sealed record each. None of these types are part of the public API surface beyond what `ISchema` exposes — they are implementation detail.
 

@@ -1,6 +1,6 @@
 # Self-description schema
 
-The schema named `"schemas"` that `RelationalSchemaSchema` exposes: 13 tables and 17 foreign keys. Every column is `NOT NULL`. Column types are the Pure column types `uuid`, `string` and `bool`. Entity tables carry a unique index on `uuid` (`UK`); the join tables have no index.
+The schema named `"schemas"` that `RelationalSchemaSchema` exposes: 12 tables and 16 foreign keys. Every column is `NOT NULL`. Column types are the Pure column types `uuid`, `string`, `bool` and `int`. Entity tables carry a unique index on `uuid` (`UK`). The join tables that hold an ordered list of columns carry a `position` and a unique index on their owner and `position` (`UK`): `tables_to_columns` (`table_uuid`, `position`), `indexes_to_columns` (`index_uuid`, `position`) and `foreign_keys_to_columns` (`foreign_key_uuid`, `position`). The other join tables have no index.
 
 ```mermaid
 erDiagram
@@ -39,7 +39,8 @@ erDiagram
 
     tables_to_columns {
         uuid column_uuid FK
-        uuid table_uuid FK
+        uuid table_uuid FK, UK
+        int position UK
     }
 
     tables_to_indexes {
@@ -48,18 +49,16 @@ erDiagram
     }
 
     indexes_to_columns {
-        uuid index_uuid FK
+        uuid index_uuid FK, UK
         uuid column_uuid FK
+        int position UK
     }
 
-    foreign_keys_to_referencing_columns {
-        uuid column_uuid FK
-        uuid foreign_key_uuid FK
-    }
-
-    foreign_keys_to_referenced_columns {
-        uuid column_uuid FK
-        uuid foreign_key_uuid FK
+    foreign_keys_to_columns {
+        uuid foreign_key_uuid FK, UK
+        int position UK
+        uuid referencing_column_uuid FK
+        uuid referenced_column_uuid FK
     }
 
     schemas_to_tables {
@@ -81,10 +80,9 @@ erDiagram
     indexes_to_columns }o--|| indexes : "index_uuid → uuid"
     foreign_keys }o--|| tables : "referencing_table_uuid → uuid"
     foreign_keys }o--|| tables : "referenced_table_uuid → uuid"
-    foreign_keys_to_referencing_columns }o--|| columns : "column_uuid → uuid"
-    foreign_keys_to_referenced_columns }o--|| columns : "column_uuid → uuid"
-    foreign_keys_to_referencing_columns }o--|| foreign_keys : "foreign_key_uuid → uuid"
-    foreign_keys_to_referenced_columns }o--|| foreign_keys : "foreign_key_uuid → uuid"
+    foreign_keys_to_columns }o--|| foreign_keys : "foreign_key_uuid → uuid"
+    foreign_keys_to_columns }o--|| columns : "referencing_column_uuid → uuid"
+    foreign_keys_to_columns }o--|| columns : "referenced_column_uuid → uuid"
     schemas_to_tables }o--|| tables : "table_uuid → uuid"
     schemas_to_tables }o--|| schemas : "schema_uuid → uuid"
     schemas_to_foreign_keys }o--|| foreign_keys : "foreign_key_uuid → uuid"

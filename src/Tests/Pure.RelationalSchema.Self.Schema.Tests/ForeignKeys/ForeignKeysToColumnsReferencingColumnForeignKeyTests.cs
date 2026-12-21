@@ -6,16 +6,16 @@ using Pure.RelationalSchema.Self.Schema.Tables;
 
 namespace Pure.RelationalSchema.Self.Schema.Tests.ForeignKeys;
 
-public sealed record ForeignKeysToReferencedColumnsTableColumnForeignKeyTests
+public sealed record ForeignKeysToColumnsReferencingColumnForeignKeyTests
 {
     [Fact]
-    public void ReferencingTableIsForeignKeysToReferencedColumnsTable()
+    public void ReferencingTableIsForeignKeysToColumnsTable()
     {
-        IForeignKey fk = new ForeignKeysToReferencedColumnsTableColumnForeignKey();
+        IForeignKey fk = new ForeignKeysToColumnsReferencingColumnForeignKey();
 
         Assert.True(
             new TableHash(fk.ReferencingTable).SequenceEqual(
-                new TableHash(new ForeignKeysToReferencedColumnsTable())
+                new TableHash(new ForeignKeysToColumnsTable())
             )
         );
     }
@@ -23,7 +23,7 @@ public sealed record ForeignKeysToReferencedColumnsTableColumnForeignKeyTests
     [Fact]
     public void ReferencedTableIsColumnsTable()
     {
-        IForeignKey fk = new ForeignKeysToReferencedColumnsTableColumnForeignKey();
+        IForeignKey fk = new ForeignKeysToColumnsReferencingColumnForeignKey();
 
         Assert.True(
             new TableHash(fk.ReferencedTable).SequenceEqual(
@@ -33,27 +33,43 @@ public sealed record ForeignKeysToReferencedColumnsTableColumnForeignKeyTests
     }
 
     [Fact]
-    public void ReferencingColumnsContainsReferenceToColumnColumn()
+    public void ReferencingColumnsContainsReferencingColumnColumn()
     {
-        IForeignKey fk = new ForeignKeysToReferencedColumnsTableColumnForeignKey();
+        IForeignKey fk = new ForeignKeysToColumnsReferencingColumnForeignKey();
 
         Assert.Contains(
             fk.ReferencingColumns,
             c =>
                 new ColumnHash(c).SequenceEqual(
-                    new ColumnHash(new ReferenceToColumnColumn())
+                    new ColumnHash(new ReferencingColumnColumn())
                 )
         );
     }
 
     [Fact]
+    public void ReferencingColumnsCountIs1()
+    {
+        IForeignKey fk = new ForeignKeysToColumnsReferencingColumnForeignKey();
+
+        _ = Assert.Single(fk.ReferencingColumns);
+    }
+
+    [Fact]
     public void ReferencedColumnsContainsUuidColumn()
     {
-        IForeignKey fk = new ForeignKeysToReferencedColumnsTableColumnForeignKey();
+        IForeignKey fk = new ForeignKeysToColumnsReferencingColumnForeignKey();
 
         Assert.Contains(
             fk.ReferencedColumns,
             c => new ColumnHash(c).SequenceEqual(new ColumnHash(new UuidColumn()))
         );
+    }
+
+    [Fact]
+    public void ReferencedColumnsCountIs1()
+    {
+        IForeignKey fk = new ForeignKeysToColumnsReferencingColumnForeignKey();
+
+        _ = Assert.Single(fk.ReferencedColumns);
     }
 }

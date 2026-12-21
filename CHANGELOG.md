@@ -8,11 +8,49 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `ForeignKeysToColumnsTable` (`foreign_keys_to_columns`): one row per column
+  pair of a foreign key, with `foreign_key_uuid`, `position`,
+  `referencing_column_uuid` and `referenced_column_uuid`, and a unique index on
+  (`foreign_key_uuid`, `position`) (`ForeignKeyUuidPositionUniqueIndex`). Its
+  foreign keys are `ForeignKeysToColumnsForeignKeyForeignKey`,
+  `ForeignKeysToColumnsReferencingColumnForeignKey` and
+  `ForeignKeysToColumnsReferencedColumnForeignKey`.
+- `PositionColumn` (`position`, `int`), `ReferencingColumnColumn`
+  (`referencing_column_uuid`) and `ReferencedColumnColumn`
+  (`referenced_column_uuid`).
+- `TableUuidPositionUniqueIndex` and `IndexUuidPositionUniqueIndex`.
+
 ### Changed
 
+- **Breaking:** The order of a table's columns, of an index's columns and of a
+  foreign key's column pairs is now stored instead of depending on the order in
+  which the storage returns rows (#173). `tables_to_columns` and
+  `indexes_to_columns` gain a `position` column and a unique index on
+  (`table_uuid`, `position`) and (`index_uuid`, `position`). Previously a
+  reader could get a table's columns or an index's columns in another order, or
+  a composite foreign key that pairs its columns differently, with nothing
+  reporting an error. Existing metadata databases need a migration, and
+  Pure.RelationalSchema.Self.Storage.Projection and
+  Pure.RelationalSchema.Self.Storage.Introjection must write and read the
+  position.
 - **Breaking:** Updated the `Pure.RelationalSchema` dependency from 2.2.0 to
   3.0.0, which brings `Pure.Primitives` 4.1.0. Its types now throw
   `NotSupportedException` from `Equals`.
+
+### Removed
+
+- **Breaking:** `ForeignKeysToReferencingColumnsTable`
+  (`foreign_keys_to_referencing_columns`) and
+  `ForeignKeysToReferencedColumnsTable` (`foreign_keys_to_referenced_columns`)
+  and their foreign keys
+  `ForeignKeysToReferencingColumnsTableForeignKeyForeignKey`,
+  `ForeignKeysToReferencingColumnsTableColumnForeignKey`,
+  `ForeignKeysToReferencedColumnsTableForeignKeyForeignKey` and
+  `ForeignKeysToReferencedColumnsTableColumnForeignKey`. Storing the two sides
+  of a foreign key in separate tables lost which referencing column pairs with
+  which referenced column; use `ForeignKeysToColumnsTable` instead.
 
 ## [0.1.0-preview.6.2.0] — 2026-11-11
 
