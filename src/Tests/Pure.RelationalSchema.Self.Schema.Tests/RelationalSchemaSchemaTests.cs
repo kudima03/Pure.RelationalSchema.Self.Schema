@@ -24,19 +24,19 @@ public sealed record RelationalSchemaSchemaTests : IClassFixture<DatabaseFixture
     }
 
     [Fact]
-    public void TablesContains13Tables()
+    public void TablesContains12Tables()
     {
         ISchema schema = new RelationalSchemaSchema();
 
-        Assert.Equal(13, schema.Tables.Count());
+        Assert.Equal(12, schema.Tables.Count());
     }
 
     [Fact]
-    public void ForeignKeysContains17ForeignKeys()
+    public void ForeignKeysContains16ForeignKeys()
     {
         ISchema schema = new RelationalSchemaSchema();
 
-        Assert.Equal(17, schema.ForeignKeys.Count());
+        Assert.Equal(16, schema.ForeignKeys.Count());
     }
 
     [Fact]
@@ -136,34 +136,6 @@ public sealed record RelationalSchemaSchemaTests : IClassFixture<DatabaseFixture
             schema.Tables,
             t =>
                 new TableHash(t).SequenceEqual(new TableHash(new IndexesToColumnsTable()))
-        );
-    }
-
-    [Fact]
-    public void TablesContainsForeignKeysToReferencingColumnsTable()
-    {
-        ISchema schema = new RelationalSchemaSchema();
-
-        Assert.Contains(
-            schema.Tables,
-            t =>
-                new TableHash(t).SequenceEqual(
-                    new TableHash(new ForeignKeysToReferencingColumnsTable())
-                )
-        );
-    }
-
-    [Fact]
-    public void TablesContainsForeignKeysToReferencedColumnsTable()
-    {
-        ISchema schema = new RelationalSchemaSchema();
-
-        Assert.Contains(
-            schema.Tables,
-            t =>
-                new TableHash(t).SequenceEqual(
-                    new TableHash(new ForeignKeysToReferencedColumnsTable())
-                )
         );
     }
 
@@ -319,70 +291,6 @@ public sealed record RelationalSchemaSchemaTests : IClassFixture<DatabaseFixture
     }
 
     [Fact]
-    public void ForeignKeysContainsForeignKeysToReferencingColumnsTableColumnForeignKey()
-    {
-        ISchema schema = new RelationalSchemaSchema();
-
-        Assert.Contains(
-            schema.ForeignKeys,
-            fk =>
-                new ForeignKeyHash(fk).SequenceEqual(
-                    new ForeignKeyHash(
-                        new ForeignKeysToReferencingColumnsTableColumnForeignKey()
-                    )
-                )
-        );
-    }
-
-    [Fact]
-    public void ForeignKeysContainsForeignKeysToReferencedColumnsTableColumnForeignKey()
-    {
-        ISchema schema = new RelationalSchemaSchema();
-
-        Assert.Contains(
-            schema.ForeignKeys,
-            fk =>
-                new ForeignKeyHash(fk).SequenceEqual(
-                    new ForeignKeyHash(
-                        new ForeignKeysToReferencedColumnsTableColumnForeignKey()
-                    )
-                )
-        );
-    }
-
-    [Fact]
-    public void ForeignKeysContainsForeignKeysToReferencingColumnsTableForeignKeyForeignKey()
-    {
-        ISchema schema = new RelationalSchemaSchema();
-
-        Assert.Contains(
-            schema.ForeignKeys,
-            fk =>
-                new ForeignKeyHash(fk).SequenceEqual(
-                    new ForeignKeyHash(
-                        new ForeignKeysToReferencingColumnsTableForeignKeyForeignKey()
-                    )
-                )
-        );
-    }
-
-    [Fact]
-    public void ForeignKeysContainsForeignKeysToReferencedColumnsTableForeignKeyForeignKey()
-    {
-        ISchema schema = new RelationalSchemaSchema();
-
-        Assert.Contains(
-            schema.ForeignKeys,
-            fk =>
-                new ForeignKeyHash(fk).SequenceEqual(
-                    new ForeignKeyHash(
-                        new ForeignKeysToReferencedColumnsTableForeignKeyForeignKey()
-                    )
-                )
-        );
-    }
-
-    [Fact]
     public void ForeignKeysContainsSchemasToTablesTableForeignKey()
     {
         ISchema schema = new RelationalSchemaSchema();
@@ -434,6 +342,66 @@ public sealed record RelationalSchemaSchemaTests : IClassFixture<DatabaseFixture
             fk =>
                 new ForeignKeyHash(fk).SequenceEqual(
                     new ForeignKeyHash(new SchemasToForeignKeysSchemaForeignKey())
+                )
+        );
+    }
+
+    [Fact]
+    public void TablesContainsForeignKeysToColumnsTable()
+    {
+        ISchema schema = new RelationalSchemaSchema();
+
+        Assert.Contains(
+            schema.Tables,
+            t =>
+                new TableHash(t).SequenceEqual(
+                    new TableHash(new ForeignKeysToColumnsTable())
+                )
+        );
+    }
+
+    [Fact]
+    public void ForeignKeysContainsForeignKeysToColumnsForeignKeyForeignKey()
+    {
+        ISchema schema = new RelationalSchemaSchema();
+
+        Assert.Contains(
+            schema.ForeignKeys,
+            fk =>
+                new ForeignKeyHash(fk).SequenceEqual(
+                    new ForeignKeyHash(new ForeignKeysToColumnsForeignKeyForeignKey())
+                )
+        );
+    }
+
+    [Fact]
+    public void ForeignKeysContainsForeignKeysToColumnsReferencingColumnForeignKey()
+    {
+        ISchema schema = new RelationalSchemaSchema();
+
+        Assert.Contains(
+            schema.ForeignKeys,
+            fk =>
+                new ForeignKeyHash(fk).SequenceEqual(
+                    new ForeignKeyHash(
+                        new ForeignKeysToColumnsReferencingColumnForeignKey()
+                    )
+                )
+        );
+    }
+
+    [Fact]
+    public void ForeignKeysContainsForeignKeysToColumnsReferencedColumnForeignKey()
+    {
+        ISchema schema = new RelationalSchemaSchema();
+
+        Assert.Contains(
+            schema.ForeignKeys,
+            fk =>
+                new ForeignKeyHash(fk).SequenceEqual(
+                    new ForeignKeyHash(
+                        new ForeignKeysToColumnsReferencedColumnForeignKey()
+                    )
                 )
         );
     }
