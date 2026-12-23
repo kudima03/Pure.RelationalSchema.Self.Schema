@@ -20,12 +20,10 @@ public sealed record ForeignKeyUuidPositionUniqueIndexTests
     {
         IIndex index = new ForeignKeyUuidPositionUniqueIndex();
 
-        Assert.Contains(
-            index.Columns,
-            c =>
-                new ColumnHash(c).SequenceEqual(
-                    new ColumnHash(new ReferenceToForeignKeyColumn())
-                )
+        Assert.Contains(index.Columns, c =>
+            new ColumnHash(c).SequenceEqual(
+                new ColumnHash(new ReferenceToForeignKeyColumn())
+            )
         );
     }
 
@@ -34,9 +32,8 @@ public sealed record ForeignKeyUuidPositionUniqueIndexTests
     {
         IIndex index = new ForeignKeyUuidPositionUniqueIndex();
 
-        Assert.Contains(
-            index.Columns,
-            c => new ColumnHash(c).SequenceEqual(new ColumnHash(new PositionColumn()))
+        Assert.Contains(index.Columns, c =>
+            new ColumnHash(c).SequenceEqual(new ColumnHash(new PositionColumn()))
         );
     }
 

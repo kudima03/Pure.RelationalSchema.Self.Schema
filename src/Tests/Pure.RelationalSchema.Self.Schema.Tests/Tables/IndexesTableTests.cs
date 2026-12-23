@@ -21,9 +21,8 @@ public sealed record IndexesTableTests
     {
         ITable table = new IndexesTable();
 
-        Assert.Contains(
-            table.Columns,
-            c => new ColumnHash(c).SequenceEqual(new ColumnHash(new UuidColumn()))
+        Assert.Contains(table.Columns, c =>
+            new ColumnHash(c).SequenceEqual(new ColumnHash(new UuidColumn()))
         );
     }
 
@@ -32,9 +31,8 @@ public sealed record IndexesTableTests
     {
         ITable table = new IndexesTable();
 
-        Assert.Contains(
-            table.Columns,
-            c => new ColumnHash(c).SequenceEqual(new ColumnHash(new IsUniqueColumn()))
+        Assert.Contains(table.Columns, c =>
+            new ColumnHash(c).SequenceEqual(new ColumnHash(new IsUniqueColumn()))
         );
     }
 
@@ -51,9 +49,8 @@ public sealed record IndexesTableTests
     {
         ITable table = new IndexesTable();
 
-        Assert.Contains(
-            table.Indexes,
-            i => new IndexHash(i).SequenceEqual(new IndexHash(new UuidUniqueIndex()))
+        Assert.Contains(table.Indexes, i =>
+            new IndexHash(i).SequenceEqual(new IndexHash(new UuidUniqueIndex()))
         );
     }
 

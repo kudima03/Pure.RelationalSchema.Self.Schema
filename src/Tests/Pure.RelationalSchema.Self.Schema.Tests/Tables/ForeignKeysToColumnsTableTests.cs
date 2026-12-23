@@ -21,12 +21,10 @@ public sealed record ForeignKeysToColumnsTableTests
     {
         ITable table = new ForeignKeysToColumnsTable();
 
-        Assert.Contains(
-            table.Columns,
-            c =>
-                new ColumnHash(c).SequenceEqual(
-                    new ColumnHash(new ReferenceToForeignKeyColumn())
-                )
+        Assert.Contains(table.Columns, c =>
+            new ColumnHash(c).SequenceEqual(
+                new ColumnHash(new ReferenceToForeignKeyColumn())
+            )
         );
     }
 
@@ -35,9 +33,8 @@ public sealed record ForeignKeysToColumnsTableTests
     {
         ITable table = new ForeignKeysToColumnsTable();
 
-        Assert.Contains(
-            table.Columns,
-            c => new ColumnHash(c).SequenceEqual(new ColumnHash(new PositionColumn()))
+        Assert.Contains(table.Columns, c =>
+            new ColumnHash(c).SequenceEqual(new ColumnHash(new PositionColumn()))
         );
     }
 
@@ -46,12 +43,8 @@ public sealed record ForeignKeysToColumnsTableTests
     {
         ITable table = new ForeignKeysToColumnsTable();
 
-        Assert.Contains(
-            table.Columns,
-            c =>
-                new ColumnHash(c).SequenceEqual(
-                    new ColumnHash(new ReferencingColumnColumn())
-                )
+        Assert.Contains(table.Columns, c =>
+            new ColumnHash(c).SequenceEqual(new ColumnHash(new ReferencingColumnColumn()))
         );
     }
 
@@ -60,12 +53,8 @@ public sealed record ForeignKeysToColumnsTableTests
     {
         ITable table = new ForeignKeysToColumnsTable();
 
-        Assert.Contains(
-            table.Columns,
-            c =>
-                new ColumnHash(c).SequenceEqual(
-                    new ColumnHash(new ReferencedColumnColumn())
-                )
+        Assert.Contains(table.Columns, c =>
+            new ColumnHash(c).SequenceEqual(new ColumnHash(new ReferencedColumnColumn()))
         );
     }
 
@@ -82,12 +71,10 @@ public sealed record ForeignKeysToColumnsTableTests
     {
         ITable table = new ForeignKeysToColumnsTable();
 
-        Assert.Contains(
-            table.Indexes,
-            i =>
-                new IndexHash(i).SequenceEqual(
-                    new IndexHash(new ForeignKeyUuidPositionUniqueIndex())
-                )
+        Assert.Contains(table.Indexes, i =>
+            new IndexHash(i).SequenceEqual(
+                new IndexHash(new ForeignKeyUuidPositionUniqueIndex())
+            )
         );
     }
 

@@ -20,12 +20,8 @@ public sealed record SchemasToForeignKeysTableTests
     {
         ITable table = new SchemasToForeignKeysTable();
 
-        Assert.Contains(
-            table.Columns,
-            c =>
-                new ColumnHash(c).SequenceEqual(
-                    new ColumnHash(new ReferenceToSchemaColumn())
-                )
+        Assert.Contains(table.Columns, c =>
+            new ColumnHash(c).SequenceEqual(new ColumnHash(new ReferenceToSchemaColumn()))
         );
     }
 
@@ -34,12 +30,10 @@ public sealed record SchemasToForeignKeysTableTests
     {
         ITable table = new SchemasToForeignKeysTable();
 
-        Assert.Contains(
-            table.Columns,
-            c =>
-                new ColumnHash(c).SequenceEqual(
-                    new ColumnHash(new ReferenceToForeignKeyColumn())
-                )
+        Assert.Contains(table.Columns, c =>
+            new ColumnHash(c).SequenceEqual(
+                new ColumnHash(new ReferenceToForeignKeyColumn())
+            )
         );
     }
 

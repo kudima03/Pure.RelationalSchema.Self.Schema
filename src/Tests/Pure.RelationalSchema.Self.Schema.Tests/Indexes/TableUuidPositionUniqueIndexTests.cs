@@ -20,12 +20,8 @@ public sealed record TableUuidPositionUniqueIndexTests
     {
         IIndex index = new TableUuidPositionUniqueIndex();
 
-        Assert.Contains(
-            index.Columns,
-            c =>
-                new ColumnHash(c).SequenceEqual(
-                    new ColumnHash(new ReferenceToTableColumn())
-                )
+        Assert.Contains(index.Columns, c =>
+            new ColumnHash(c).SequenceEqual(new ColumnHash(new ReferenceToTableColumn()))
         );
     }
 
@@ -34,9 +30,8 @@ public sealed record TableUuidPositionUniqueIndexTests
     {
         IIndex index = new TableUuidPositionUniqueIndex();
 
-        Assert.Contains(
-            index.Columns,
-            c => new ColumnHash(c).SequenceEqual(new ColumnHash(new PositionColumn()))
+        Assert.Contains(index.Columns, c =>
+            new ColumnHash(c).SequenceEqual(new ColumnHash(new PositionColumn()))
         );
     }
 
