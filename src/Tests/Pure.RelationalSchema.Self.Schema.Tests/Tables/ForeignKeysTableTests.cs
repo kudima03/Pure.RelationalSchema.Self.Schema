@@ -21,9 +21,8 @@ public sealed record ForeignKeysTableTests
     {
         ITable table = new ForeignKeysTable();
 
-        Assert.Contains(
-            table.Columns,
-            c => new ColumnHash(c).SequenceEqual(new ColumnHash(new UuidColumn()))
+        Assert.Contains(table.Columns, c =>
+            new ColumnHash(c).SequenceEqual(new ColumnHash(new UuidColumn()))
         );
     }
 
@@ -32,12 +31,8 @@ public sealed record ForeignKeysTableTests
     {
         ITable table = new ForeignKeysTable();
 
-        Assert.Contains(
-            table.Columns,
-            c =>
-                new ColumnHash(c).SequenceEqual(
-                    new ColumnHash(new ReferencingTableColumn())
-                )
+        Assert.Contains(table.Columns, c =>
+            new ColumnHash(c).SequenceEqual(new ColumnHash(new ReferencingTableColumn()))
         );
     }
 
@@ -46,12 +41,8 @@ public sealed record ForeignKeysTableTests
     {
         ITable table = new ForeignKeysTable();
 
-        Assert.Contains(
-            table.Columns,
-            c =>
-                new ColumnHash(c).SequenceEqual(
-                    new ColumnHash(new ReferencedTableColumn())
-                )
+        Assert.Contains(table.Columns, c =>
+            new ColumnHash(c).SequenceEqual(new ColumnHash(new ReferencedTableColumn()))
         );
     }
 
@@ -68,9 +59,8 @@ public sealed record ForeignKeysTableTests
     {
         ITable table = new ForeignKeysTable();
 
-        Assert.Contains(
-            table.Indexes,
-            i => new IndexHash(i).SequenceEqual(new IndexHash(new UuidUniqueIndex()))
+        Assert.Contains(table.Indexes, i =>
+            new IndexHash(i).SequenceEqual(new IndexHash(new UuidUniqueIndex()))
         );
     }
 

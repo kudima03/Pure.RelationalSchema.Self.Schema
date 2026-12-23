@@ -20,12 +20,8 @@ public sealed record TablesToColumnsTableTests
     {
         ITable table = new TablesToColumnsTable();
 
-        Assert.Contains(
-            table.Columns,
-            c =>
-                new ColumnHash(c).SequenceEqual(
-                    new ColumnHash(new ReferenceToColumnColumn())
-                )
+        Assert.Contains(table.Columns, c =>
+            new ColumnHash(c).SequenceEqual(new ColumnHash(new ReferenceToColumnColumn()))
         );
     }
 
@@ -34,12 +30,8 @@ public sealed record TablesToColumnsTableTests
     {
         ITable table = new TablesToColumnsTable();
 
-        Assert.Contains(
-            table.Columns,
-            c =>
-                new ColumnHash(c).SequenceEqual(
-                    new ColumnHash(new ReferenceToTableColumn())
-                )
+        Assert.Contains(table.Columns, c =>
+            new ColumnHash(c).SequenceEqual(new ColumnHash(new ReferenceToTableColumn()))
         );
     }
 

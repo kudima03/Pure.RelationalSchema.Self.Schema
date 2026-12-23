@@ -37,12 +37,10 @@ public sealed record ColumnsColumnTypesForeignKeyTests
     {
         IForeignKey fk = new ColumnsColumnTypesForeignKey();
 
-        Assert.Contains(
-            fk.ReferencingColumns,
-            c =>
-                new ColumnHash(c).SequenceEqual(
-                    new ColumnHash(new ReferenceToColumnTypeColumn())
-                )
+        Assert.Contains(fk.ReferencingColumns, c =>
+            new ColumnHash(c).SequenceEqual(
+                new ColumnHash(new ReferenceToColumnTypeColumn())
+            )
         );
     }
 
@@ -51,9 +49,8 @@ public sealed record ColumnsColumnTypesForeignKeyTests
     {
         IForeignKey fk = new ColumnsColumnTypesForeignKey();
 
-        Assert.Contains(
-            fk.ReferencedColumns,
-            c => new ColumnHash(c).SequenceEqual(new ColumnHash(new UuidColumn()))
+        Assert.Contains(fk.ReferencedColumns, c =>
+            new ColumnHash(c).SequenceEqual(new ColumnHash(new UuidColumn()))
         );
     }
 }

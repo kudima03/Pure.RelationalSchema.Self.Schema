@@ -20,12 +20,8 @@ public sealed record ForeignKeysToReferencedColumnsTableTests
     {
         ITable table = new ForeignKeysToReferencedColumnsTable();
 
-        Assert.Contains(
-            table.Columns,
-            c =>
-                new ColumnHash(c).SequenceEqual(
-                    new ColumnHash(new ReferenceToColumnColumn())
-                )
+        Assert.Contains(table.Columns, c =>
+            new ColumnHash(c).SequenceEqual(new ColumnHash(new ReferenceToColumnColumn()))
         );
     }
 
@@ -34,12 +30,10 @@ public sealed record ForeignKeysToReferencedColumnsTableTests
     {
         ITable table = new ForeignKeysToReferencedColumnsTable();
 
-        Assert.Contains(
-            table.Columns,
-            c =>
-                new ColumnHash(c).SequenceEqual(
-                    new ColumnHash(new ReferenceToForeignKeyColumn())
-                )
+        Assert.Contains(table.Columns, c =>
+            new ColumnHash(c).SequenceEqual(
+                new ColumnHash(new ReferenceToForeignKeyColumn())
+            )
         );
     }
 
