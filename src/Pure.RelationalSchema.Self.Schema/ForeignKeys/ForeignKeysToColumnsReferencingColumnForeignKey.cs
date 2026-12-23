@@ -6,13 +6,13 @@ using Pure.RelationalSchema.Self.Schema.Tables;
 
 namespace Pure.RelationalSchema.Self.Schema.ForeignKeys;
 
-public sealed record ForeignKeysToReferencedColumnsTableForeignKeyForeignKey : IForeignKey
+public sealed record ForeignKeysToColumnsReferencingColumnForeignKey : IForeignKey
 {
-    public ITable ReferencingTable => new ForeignKeysToReferencedColumnsTable();
+    public ITable ReferencingTable => new ForeignKeysToColumnsTable();
 
-    public IEnumerable<IColumn> ReferencingColumns => [new ReferenceToForeignKeyColumn()];
+    public IEnumerable<IColumn> ReferencingColumns => [new ReferencingColumnColumn()];
 
-    public ITable ReferencedTable => new ForeignKeysTable();
+    public ITable ReferencedTable => new ColumnsTable();
 
     public IEnumerable<IColumn> ReferencedColumns => [new UuidColumn()];
 }

@@ -24,28 +24,30 @@ Tests require Docker — the test project uses Testcontainers to spin up a real 
 
 This is a **single-type NuGet library** — one public class, no service abstractions, no DI.
 
-**Entry point:** `RelationalSchemaSchema` (sealed record implementing `ISchema`) — exposes 13 tables and 17 foreign keys that model the relational schema metadata storage layer itself (a self-description schema).
+**Entry point:** `RelationalSchemaSchema` (sealed record implementing `ISchema`) — exposes 12 tables and 16 foreign keys that model the relational schema metadata storage layer itself (a self-description schema).
 
 **The schema named `"schemas"` describes these entities:**
 
 - `column_types` — registry of column types (uuid, name)
-- `columns` — columns with a type reference (uuid, name, reference_to_column_type)
+- `columns` — columns with a type reference (uuid, name, column_type_uuid)
 - `indexes` — indexes with uniqueness flag (uuid, is_unique)
 - `tables` — tables (uuid, name)
-- `foreign_keys` — foreign key declarations with referencing/referenced table references
+- `foreign_keys` — foreign key declarations with referencing/referenced table references (uuid, referencing_table_uuid, referenced_table_uuid)
 - `schemas` — schema registry (uuid, name)
 
-**Join tables** link entities in many-to-many relationships: `tables_to_columns`, `tables_to_indexes`, `indexes_to_columns`, `foreign_keys_to_referencing_columns`, `foreign_keys_to_referenced_columns`, `schemas_to_tables`, `schemas_to_foreign_keys`.
+**Join tables** link entities in many-to-many relationships: `tables_to_columns`, `tables_to_indexes`, `indexes_to_columns`, `foreign_keys_to_columns`, `schemas_to_tables`, `schemas_to_foreign_keys`.
+
+**Stored column order:** `tables_to_columns` and `indexes_to_columns` carry an `int` `position`; `foreign_keys_to_columns` stores one row per column pair (`foreign_key_uuid`, `position`, `referencing_column_uuid`, `referenced_column_uuid`). Each has a unique index on (owner uuid, `position`). Order and FK pairing never depend on row order.
 
 **Physical layout:** sub-namespaces `Tables`, `Columns`, `Indexes`, `ForeignKeys` hold one sealed record each. None of these types are part of the public API surface beyond what `ISchema` exposes — they are implementation detail.
 
-**Dependency on `Pure.RelationalSchema` v2.2.0:** provides concrete `IColumnType` implementations (`StringColumnType`, `UuidColumnType`, `BoolColumnType`, etc.) used by column records, as well as the `ITable`, `IColumn`, `IIndex`, `IForeignKey` interfaces (transitively via `Pure.RelationalSchema.Abstractions`).
+**Dependency on `Pure.RelationalSchema` v3.0.0:** provides concrete `IColumnType` implementations (`StringColumnType`, `UuidColumnType`, `BoolColumnType`, etc.) used by column records, as well as the `ITable`, `IColumn`, `IIndex`, `IForeignKey` interfaces (transitively via `Pure.RelationalSchema.Abstractions`).
 
 **Tests:** xUnit project targeting net11.0. Verifies table and foreign key membership by hash equality (`TableHash`, `ForeignKeyHash` from `Pure.RelationalSchema.HashCodes`). Includes one integration test (`Migrate`) that applies the schema against a real PostgreSQL container via `PostgreSqlCreatedSchema`.
 
 **Multi-targeting:** net7.0, net8.0, net9.0, net10.0, net11.0. All types must remain AOT-compatible (`IsAotCompatible = true`).
 
-**Package validation:** `EnablePackageValidation = true` with `PackageValidationBaselineVersion = 0.1.0-preview.6.2.0`. Breaking API changes fail the build.
+**Package validation:** `EnablePackageValidation = true` with `PackageValidationBaselineVersion = 0.1.0-preview.7.0.0`. Breaking API changes fail the build.
 
 **Publishing:** triggered by pushing a semver tag matching `*.*.*`. The tag name becomes the `PackageVersion`. Packages are published to both GitHub Packages and NuGet.org.
 

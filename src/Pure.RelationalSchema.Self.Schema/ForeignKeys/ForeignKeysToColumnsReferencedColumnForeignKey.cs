@@ -6,11 +6,11 @@ using Pure.RelationalSchema.Self.Schema.Tables;
 
 namespace Pure.RelationalSchema.Self.Schema.ForeignKeys;
 
-public sealed record ForeignKeysToReferencingColumnsTableColumnForeignKey : IForeignKey
+public sealed record ForeignKeysToColumnsReferencedColumnForeignKey : IForeignKey
 {
-    public ITable ReferencingTable => new ForeignKeysToReferencingColumnsTable();
+    public ITable ReferencingTable => new ForeignKeysToColumnsTable();
 
-    public IEnumerable<IColumn> ReferencingColumns => [new ReferenceToColumnColumn()];
+    public IEnumerable<IColumn> ReferencingColumns => [new ReferencedColumnColumn()];
 
     public ITable ReferencedTable => new ColumnsTable();
 
